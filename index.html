@@ -11,72 +11,122 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script type="text/javascript">
         (function() {
-            // YAHAN APNI PUBLIC KEY DAALEIN
-            emailjs.init("YOUR_PUBLIC_KEY"); 
+            emailjs.init("YOUR_PUBLIC_KEY"); // Yahan apni Public Key daalein
         })();
     </script>
 </head>
 <body>
 
-    <!-- =============================
-l============= -->
-    <!-- SAB SE PEHLE LOGIN SCREEN (FULL SCREEN) -->
-    <!-- ========================================== -->
+    <!-- LOGIN SCREEN -->
     <div id="loginScreen" class="login-screen">
         <div class="login-box">
             <h1>HackerNet 😈</h1>
-            <p>Enter details to access 8bpbyhn</p>
+            <p>Enter your details to access premium 8 Ball Pool services.</p>
             <form id="loginForm">
-                <input type="text" id="userName" placeholder="Enter your Name" required>
-                <input type="email" id="userEmail" placeholder="Enter your Email" required>
-                <button type="submit" class="btn btn-primary" id="submitBtn">Login / Register</button>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="userName" placeholder="Enter your Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="userEmail" placeholder="Enter your Email" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="submitBtn">Login & Explore</button>
             </form>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MAIN WEBSITE (LOGIN HONE KE BAAD DIKHEGI) -->
-    <!-- ========================================== -->
+    <!-- MAIN WEBSITE -->
     <div id="mainWebsite" class="main-website hidden">
+        
         <header>
             <div class="logo">
                 <h1>8bpbyhn</h1>
                 <span>Powered by <strong>HackerNet 😈</strong></span>
             </div>
             <nav>
-                <a href="#plans">Plans</a>
+                <a href="#home">Home</a>
+                <a href="#features">Why Us?</a>
+                <a href="#plans">Pricing</a>
                 <a href="#contact">Contact</a>
-                <a href="admin.html" style="color: #ff0055;">Admin</a>
             </nav>
         </header>
 
-        <section class="hero">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
             <div class="hero-content">
-                <h2>Dominate the Table with 8bpbyhn</h2>
-                <p>Premium 8 Ball Pool Cheats, Coins, and Services.</p>
+                <h2>Dominate the Table. Never Lose a Match Again.</h2>
+                <p>Experience the ultimate 8 Ball Pool dominance with our Premium Cheats. 100% Undetectable, Aim Assist, and Anti-Ban guaranteed.</p>
+                <div class="hero-buttons">
+                    <a href="#plans" class="btn btn-primary btn-large">Get Started Now</a>
+                    <a href="#features" class="btn btn-outline btn-large">Learn More</a>
+                </div>
                 <p class="tech-army">Tech Army x Cyber Legion Group</p>
-                <a href="#plans" class="btn btn-primary">View Plans</a>
             </div>
             <div class="hero-gif">
-                <img src="https://i.ibb.co/4whywB2c/b71i53.gif" alt="HackerNet Animated">
+                <!-- AAPKI GIF YAHAN ADD HAI -->
+                <img src="https://i.ibb.co/4whywB2c/b71i53.gif" alt="HackerNet">
             </div>
         </section>
 
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2 class="section-title">Why Choose <span>HackerNet?</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-crosshairs"></i>
+                    <h3>Pro Level Aim</h3>
+                    <p>Never miss a shot with our advanced Aim Assist. Auto-aim perfectly guides your cue to the pocket.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Anti-Ban</h3>
+                    <p>Our advanced bypass technology ensures your account remains completely safe from Miniclip servers.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-coins"></i>
+                    <h3>Unlimited Coins</h3>
+                    <p>Generate unlimited coins and build your empire in the game without grinding for hours.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Instant Setup</h3>
+                    <p>Get access instantly after purchase. No complicated installations, just connect and play.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
         <section id="plans" class="plans-section">
-            <h2>Select Your Plan</h2>
+            <h2 class="section-title">Select Your <span>Plan</span></h2>
+            <p class="section-subtitle">Choose the perfect package to dominate the tables.</p>
             <div class="plans-container" id="plansContainer"></div>
         </section>
 
+        <!-- Contact Section (Number Hide) -->
         <section id="contact" class="contact-section">
-            <h2>Contact Us</h2>
-            <div class="contact-info">
-                <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/923142033347" target="_blank">click here</a></p>
-                <p><i class="fas fa-envelope"></i> Email: <a href="mailto: cyberdepart0101@gmail.com">cyberdepart0101@gmail.com</a></p>
+            <h2 class="section-title">Need Help? <span>Contact Us</span></h2>
+            <div class="contact-container">
+                <!-- WhatsApp Button (No Number shown) -->
+                <a href="https://wa.me/923142033347" target="_blank" class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp Us</h3>
+                    <p>Click here to chat directly on WhatsApp</p>
+                </a>
+                <!-- Updated Email -->
+                <a href="mailto:cyberdepart0101@gmail.com" class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p>cyberdepart0101@gmail.com</p>
+                </a>
             </div>
         </section>
 
         <footer>
-            <p>&copy; 2018 8bpbyhn. All Rights Reserved. | Powered by HackerNet 😈</p>
+            <div class="footer-content">
+                <h2>HackerNet 😈</h2>
+                <p>&copy; 2024 8bpbyhn. All Rights Reserved. | Tech Army x Cyber Legion Group</p>
+            </div>
         </footer>
     </div>
 
