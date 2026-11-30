@@ -1,0 +1,90 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #0d1117; color: #c9d1d9; line-height: 1.6; }
+
+/* Hide Class */
+.hidden { display: none !important; }
+
+/* Full Screen Login Screen */
+.login-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    background: linear-gradient(135deg, #0d1117 0%, #1a2a3a 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.login-box {
+    background-color: #161b22;
+    padding: 40px;
+    border: 2px solid #00ffcc;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+}
+.login-box h1 {
+    color: #00ffcc;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+.login-box p {
+    color: #8b949e;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+}
+.login-box input:focus { border-color: #00ffcc; }
+
+/* Main Website Styles */
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background-color: #161b22; border-bottom: 2px solid #00ffcc; position: sticky; top: 0; z-index: 100; }
+.logo h1 { color: #00ffcc; font-size: 24px; letter-spacing: 2px; }
+.logo span { font-size: 12px; color: #8b949e; }
+nav a { color: #c9d1d9; text-decoration: none; margin-left: 20px; transition: color 0.3s; }
+nav a:hover { color: #00ffcc; }
+.btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; background-color: #30363d; color: white; width: 100%; font-size: 16px;}
+.btn-primary { background-color: #00ffcc; color: #000; }
+.btn-primary:hover { background-color: #00cc99; box-shadow: 0 0 10px #00ffcc; }
+.btn:disabled { background-color: #555; cursor: not-allowed; }
+
+.hero { display: flex; justify-content: space-around; align-items: center; padding: 80px 50px; background: linear-gradient(135deg, #0d1117 0%, #1a2a3a 100%); text-align: center; }
+.hero h2 { font-size: 40px; color: #fff; margin-bottom: 15px; }
+.hero p { font-size: 18px; color: #8b949e; margin-bottom: 10px; }
+.tech-army { color: #ff0055 !important; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+.hero-gif img { max-width: 300px; border-radius: 10px; box-shadow: 0 0 20px #00ffcc; }
+
+.plans-section { padding: 60px 50px; text-align: center; }
+.plans-section h2 { font-size: 32px; color: #00ffcc; margin-bottom: 40px; }
+.plans-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+.plan-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 30px; width: 280px; text-align: center; transition: 0.3s; position: relative; }
+.plan-card:hover { border-color: #00ffcc; transform: translateY(-10px); box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); }
+.plan-card h3 { font-size: 24px; color: #fff; margin-bottom: 10px; }
+.plan-card .price { font-size: 28px; color: #00ffcc; font-weight: bold; margin-bottom: 20px; }
+.plan-card ul { list-style: none; margin-bottom: 20px; text-align: left; }
+.plan-card ul li { padding: 5px 0; color: #8b949e; border-bottom: 1px solid #30363d; }
+.plan-card ul li i { color: #00ffcc; margin-right: 10px; }
+
+.contact-section { padding: 60px 50px; background: #161b22; text-align: center; }
+.contact-section h2 { color: #00ffcc; margin-bottom: 30px; }
+.contact-info p { font-size: 18px; margin: 15px 0; }
+.contact-info a { color: #00ffcc; text-decoration: none; }
+.contact-info i { margin-right: 10px; font-size: 22px; color: #fff; }
+
+footer { text-align: center; padding: 20px; background: #0d1117; border-top: 1px solid #30363d; font-size: 14px; color: #8b949e; }
+
+@media (max-width: 768px) { 
+    header { flex-direction: column; } 
+    nav { margin-top: 15px; } 
+    .hero { flex-direction: column; } 
+    .hero-gif { margin-top: 30px; } 
+}

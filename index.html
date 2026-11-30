@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8bpbyhn | HackerNet 😈</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- EmailJS Script -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // YAHAN APNI PUBLIC KEY DAALEIN
+            emailjs.init("YOUR_PUBLIC_KEY"); 
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- =============================
+l============= -->
+    <!-- SAB SE PEHLE LOGIN SCREEN (FULL SCREEN) -->
+    <!-- ========================================== -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <h1>HackerNet 😈</h1>
+            <p>Enter details to access 8bpbyhn</p>
+            <form id="loginForm">
+                <input type="text" id="userName" placeholder="Enter your Name" required>
+                <input type="email" id="userEmail" placeholder="Enter your Email" required>
+                <button type="submit" class="btn btn-primary" id="submitBtn">Login / Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN WEBSITE (LOGIN HONE KE BAAD DIKHEGI) -->
+    <!-- ========================================== -->
+    <div id="mainWebsite" class="main-website hidden">
+        <header>
+            <div class="logo">
+                <h1>8bpbyhn</h1>
+                <span>Powered by <strong>HackerNet 😈</strong></span>
+            </div>
+            <nav>
+                <a href="#plans">Plans</a>
+                <a href="#contact">Contact</a>
+                <a href="admin.html" style="color: #ff0055;">Admin</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Dominate the Table with 8bpbyhn</h2>
+                <p>Premium 8 Ball Pool Cheats, Coins, and Services.</p>
+                <p class="tech-army">Tech Army x Cyber Legion Group</p>
+                <a href="#plans" class="btn btn-primary">View Plans</a>
+            </div>
+            <div class="hero-gif">
+                <img src="https://i.ibb.co/4whywB2c/b71i53.gif" alt="HackerNet Animated">
+            </div>
+        </section>
+
+        <section id="plans" class="plans-section">
+            <h2>Select Your Plan</h2>
+            <div class="plans-container" id="plansContainer"></div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/923142033347" target="_blank">click here</a></p>
+                <p><i class="fas fa-envelope"></i> Email: <a href="mailto: cyberdepart0101@gmail.com">cyberdepart0101@gmail.com</a></p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2018 8bpbyhn. All Rights Reserved. | Powered by HackerNet 😈</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
