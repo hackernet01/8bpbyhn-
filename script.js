@@ -1,7 +1,39 @@
 const defaultPlans = [
-    { id: 1, name: "Basic Hack", price: "$10 / 1000 PKR", features: ["Aim Assist", "Anti-Ban (7 Days)", "Basic Support"] },
-    { id: 2, name: "Pro Hack", price: "$25 / 2500 PKR", features: ["Aim Assist + Extended", "Anti-Ban (30 Days)", "Priority Support", "Unlimited Coins"] },
-    { id: 3, name: "Legendary Hack", price: "$50 / 5000 PKR", features: ["All Pro Features", "Lifetime Anti-Ban", "24/7 VIP Support", "Exclusive Cue Unlock"] }
+    { 
+        id: 1, 
+        name: "Starter Boost", 
+        price: "1,500 PKR", 
+        features: [
+            "Advanced Aim Assist",
+            "Anti-Ban (7 Days)",
+            "Auto Cue Selection",
+            "Basic Support"
+        ] 
+    },
+    { 
+        id: 2, 
+        name: "Pro Dominator", 
+        price: "3,500 PKR", 
+        features: [
+            "Perfect Aim & Auto-Shot",
+            "Anti-Ban (30 Days)",
+            "Long Line Guide (Extended)",
+            "Unlimited Coins Generator",
+            "Priority 24/7 Support"
+        ] 
+    },
+    { 
+        id: 3, 
+        name: "Legendary God Mode", 
+        price: "7,000 PKR", 
+        features: [
+            "0% Loss Guarantee (Auto Win)",
+            "Lifetime Anti-Ban Protection",
+            "All Pro Features Unlocked",
+            "Exclusive Cue & Avatar Unlock",
+            "VIP Dedicated Support"
+        ] 
+    }
 ];
 
 let plans = JSON.parse(localStorage.getItem('plans')) || defaultPlans;
@@ -10,27 +42,29 @@ function renderPlans() {
     const container = document.getElementById('plansContainer');
     if(!container) return;
     container.innerHTML = '';
+    
     plans.forEach(plan => {
-        let featuresHTML = plan.features.map(f => `<li><i class="fas fa-check"></i> ${f}</li>`).join('');
+        let featuresHTML = plan.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('');
+        
         const card = document.createElement('div');
         card.className = 'plan-card';
         card.innerHTML = `
             <h3>${plan.name}</h3>
             <div class="price">${plan.price}</div>
             <ul>${featuresHTML}</ul>
-            <button class="btn btn-primary" onclick="contactWhatsApp('${plan.name}')">Buy Now</button>
+            <button class="btn btn-primary" onclick="contactWhatsApp('${plan.name}', '${plan.price}')">Purchase Now</button>
         `;
         container.appendChild(card);
     });
 }
 
-function contactWhatsApp(planName) {
+// WhatsApp function (Sirf purchase par khulega)
+function contactWhatsApp(planName, planPrice) {
     const phone = "923142033347";
-    const message = `Hello HackerNet 😈, I want to purchase the ${planName} plan. Please guide me.`;
+    const message = `Hello HackerNet 😈,\n\nI want to purchase the *${planName}* plan for *${planPrice}*.\n\nPlease guide me on how to proceed with the payment and setup.`;
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
 }
 
-// Login Form Logic
 const loginForm = document.getElementById('loginForm');
 
 if(loginForm) {
@@ -50,10 +84,9 @@ if(loginForm) {
             const userIP = data.ip;
             const time = new Date().toLocaleString();
 
-            // EmailJS Send (Agar aap EmailJS use kar rahe hain toh yahan IDs daalein)
             const templateParams = { name: name, email: email, ip: userIP, time: time };
 
-            // Agar EmailJS nahi use kar rahe toh yeh line hata dein aur direct saveUserData call karein
+            // Agar EmailJS configured hai toh email bhejega
             if(typeof emailjs !== 'undefined' && emailjs.send) {
                 emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
                 .then(() => {
@@ -67,23 +100,21 @@ if(loginForm) {
             }
         })
         .catch(() => {
-            saveUserData(name, email, "Unknown", new Date().toLocaleString());
+            saveUserData(name, email, "Unknown IP", new Date().toLocaleString());
         });
     });
 }
 
+// Save data and show website (NO WHATSAPP REDIRECT)
 function saveUserData(name, email, ip, time) {
-    // Local Storage mein save karna
     let users = JSON.parse(localStorage.getItem('users')) || [];
     users.push({ name, email, ip, time });
     localStorage.setItem('users', JSON.stringify(users));
 
-    // Website show karna aur login screen hide karna
+    // Login screen hide, Website show
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('mainWebsite').classList.remove('hidden');
-
-    // WhatsApp Redirect
-    contactWhatsApp("General Inquiry");
+    window.scrollTo(0, 0);
 }
 
 document.addEventListener('DOMContentLoaded', renderPlans);
